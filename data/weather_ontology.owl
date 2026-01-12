@@ -1,0 +1,272 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://weather.kulxi.ma/ontology.owl"
+         xmlns="http://weather.kulxi.ma/ontology.owl#">
+
+<owl:Ontology rdf:about="http://weather.kulxi.ma/ontology.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasWeatherPhenomenon">
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="#WeatherPhenomenon"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#occursDuring">
+  <rdfs:domain rdf:resource="#WeatherPhenomenon"/>
+  <rdfs:range rdf:resource="#TemporalEntity"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSeverityLevel">
+  <rdfs:domain rdf:resource="#EventType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#affectsLocation">
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="#Location"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#causes">
+  <rdfs:domain rdf:resource="#WeatherPhenomenon"/>
+  <rdfs:range rdf:resource="#EventType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precedes">
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="#EventType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#similarTo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="#EventType"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasValue">
+  <rdfs:domain rdf:resource="#Measurement"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasUnit">
+  <rdfs:domain rdf:resource="#Measurement"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasThreshold">
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasDuration">
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasConfidence">
+  <rdfs:domain rdf:resource="#EventType"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLatitude">
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasLongitude">
+  <rdfs:domain rdf:resource="#Location"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasTimestamp">
+  <rdfs:domain rdf:resource="#TemporalEntity"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Location">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WeatherPhenomenon">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TemporalEntity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EventType">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Measurement">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Temperature">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Precipitation">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Wind">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AtmosphericPressure">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Humidity">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Visibility">
+  <rdfs:subClassOf rdf:resource="#WeatherPhenomenon"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtremeHeat">
+  <rdfs:subClassOf rdf:resource="#Temperature"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtremeCold">
+  <rdfs:subClassOf rdf:resource="#Temperature"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MildTemperature">
+  <rdfs:subClassOf rdf:resource="#Temperature"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Rain">
+  <rdfs:subClassOf rdf:resource="#Precipitation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Snow">
+  <rdfs:subClassOf rdf:resource="#Precipitation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hail">
+  <rdfs:subClassOf rdf:resource="#Precipitation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Drought">
+  <rdfs:subClassOf rdf:resource="#Precipitation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightRain">
+  <rdfs:subClassOf rdf:resource="#Rain"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ModerateRain">
+  <rdfs:subClassOf rdf:resource="#Rain"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HeavyRain">
+  <rdfs:subClassOf rdf:resource="#Rain"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExtremePrecipitation">
+  <rdfs:subClassOf rdf:resource="#Rain"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Calm">
+  <rdfs:subClassOf rdf:resource="#Wind"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightWind">
+  <rdfs:subClassOf rdf:resource="#Wind"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ModerateWind">
+  <rdfs:subClassOf rdf:resource="#Wind"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StrongWind">
+  <rdfs:subClassOf rdf:resource="#Wind"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Storm">
+  <rdfs:subClassOf rdf:resource="#Wind"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HeatWave">
+  <rdfs:subClassOf rdf:resource="#ExtremeHeat"/>
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ColdSpell">
+  <rdfs:subClassOf rdf:resource="#ExtremeCold"/>
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Flood">
+  <rdfs:subClassOf rdf:resource="#ExtremePrecipitation"/>
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WindStorm">
+  <rdfs:subClassOf rdf:resource="#Storm"/>
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HeavySnowfall">
+  <rdfs:subClassOf rdf:resource="#Snow"/>
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Sandstorm">
+  <rdfs:subClassOf rdf:resource="#EventType"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Casablanca">
+  <rdf:type rdf:resource="#Location"/>
+  <hasLatitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33.5731</hasLatitude>
+  <hasLongitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-7.5898</hasLongitude>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BeniMellal">
+  <rdf:type rdf:resource="#Location"/>
+  <hasLatitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.3372</hasLatitude>
+  <hasLongitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-6.3498</hasLongitude>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sale">
+  <rdf:type rdf:resource="#Location"/>
+  <hasLatitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">34.0531</hasLatitude>
+  <hasLongitude rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-6.7985</hasLongitude>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HeatWaveTemplate">
+  <rdf:type rdf:resource="#HeatWave"/>
+  <hasThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">40.0</hasThreshold>
+  <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDuration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ColdSpellTemplate">
+  <rdf:type rdf:resource="#ColdSpell"/>
+  <hasThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</hasThreshold>
+  <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasDuration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#FloodTemplate">
+  <rdf:type rdf:resource="#Flood"/>
+  <hasThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</hasThreshold>
+  <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDuration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WindStormTemplate">
+  <rdf:type rdf:resource="#WindStorm"/>
+  <hasThreshold rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</hasThreshold>
+  <hasDuration rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDuration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#heat_wave_Casablanca_20260104_123919">
+  <rdf:type rdf:resource="#HeatWave"/>
+  <affectsLocation rdf:resource="#Casablanca"/>
+  <hasConfidence rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</hasConfidence>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

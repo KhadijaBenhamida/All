@@ -1,0 +1,130 @@
+.forecast-display h2 {
+  color: #333;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.forecast-day-card {
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  transition: all 0.3s ease;
+}
+
+.forecast-day-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.4);
+}
+
+.day-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+  margin-bottom: 16px;
+}
+
+.day-number {
+  font-size: 0.85rem;
+  color: #667eea;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.day-date {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 8px 0;
+}
+
+.weather-icon {
+  font-size: 3rem;
+  margin-top: 8px;
+}
+
+.day-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.stat-row.temperature {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.stat-value.precipitation {
+  color: #4a90e2;
+}
+
+.stat-unit {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: normal;
+  margin-left: 4px;
+}
+
+.temp-range {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 1.4rem;
+}
+
+.temp-max {
+  color: #e74c3c;
+  font-weight: 700;
+}
+
+.temp-min {
+  color: #3498db;
+  font-weight: 700;
+}
+
+.temp-sep {
+  color: #999;
+  font-weight: 300;
+}
+
+.temp-mean {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+}

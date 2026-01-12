@@ -1,0 +1,42 @@
+.forecast-charts h2 {
+  color: #333;
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+}
+
+.chart-container {
+  margin-bottom: 24px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 400px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.chart-container.half .chart-wrapper {
+  height: 350px;
+}
+
+@media (max-width: 768px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrapper {
+    height: 300px;
+  }
+
+  .chart-container.half .chart-wrapper {
+    height: 300px;
+  }
+}
